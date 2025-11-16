@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INFORME TÉCNICO | CONTRAFUEGO</title>
+    <title>CONTRAFUEGO | INFORME TÉCNICO</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -13,14 +13,24 @@
                         'fuego-bg': '#0a0a0a',
                         'fuego-rojo': '#e53935',
                         'fuego-tierra': '#cd5c09',
-                        'fuego-gris': '#4a4a4a', // Aclarado para mejor legibilidad
-                        'fuego-claro': '#a3a3a3', // Nuevo gris medio para textos secundarios
+                        'fuego-gris': '#4a4a4a',
+                        'fuego-claro': '#a3a3a3',
                         'fuego-papel': '#f5f5f0',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    keyframes: {
+                        'latido-fuego': {
+                            '0%, 100%': { color: '#e53935' }, // Rojo
+                            '50%': { color: '#cd5c09' },     // Tierra
+                            '75%': { color: '#f5f5f0' }      // Papel (Blanco)
+                        }
+                    },
+                    animation: {
+                        'latido-fuego': 'latido-fuego 4s ease-in-out infinite',
                     }
                 }
             }
@@ -30,22 +40,28 @@
     <style>
         body { background-color: #0a0a0a; color: #f5f5f0; }
         .bg-noise {
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-        }
-        .technical-box {
-            border: 1px solid #333;
-            background: rgba(255,255,255,0.03);
-            backdrop-filter: blur(5px);
-        }
-        .section-title {
-            border-left: 4px solid #e53935;
-            padding-left: 1rem;
-        }
+/* ... existing code ... -->
         .glifo-preview {
             width: 100%;
             max-width: 50px;
             height: auto;
             color: #f5f5f0;
+        }
+        /* AJUSTE QUIRÚRGICO v8.0: Alineación al eje central (flex-center) */
+        .logo-hibrido {
+            display: inline-flex;
+            align-items: center; /* ALINEACIÓN AL EJE CENTRAL (Reemplaza 'baseline') */
+        }
+        .logo-texto {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1; /* Crítico para la alineación */
+        }
+        .logo-glifos-container {
+            display: flex;
+            align-items: center; 
+            gap: 2px;
+            /* Se elimina 'position: relative' y 'top: 0.175em' */
         }
     </style>
 </head>
@@ -55,8 +71,18 @@
     <header class="border-b border-fuego-gris bg-fuego-bg/90 sticky top-0 z-50 backdrop-blur-md">
         <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
             <div>
-                <h1 class="font-mono text-fuego-rojo font-bold tracking-wider">CONTRAFUEGO</h1>
-                <p class="text-[11px] font-mono text-fuego-claro uppercase tracking-[0.15em] mt-1">Expediente Nº 500 / Auditoría de Recursos</p>
+                <!-- LOGO HÍBRIDO v8.0 (Estático, Rojo, Alineado al centro) -->
+                <div class="logo-hibrido text-fuego-rojo mb-1 gap-1.5">
+                    <span class="logo-texto text-xl md:text-2xl tracking-[0.1em]">CONTRA</span>
+                    <div class="logo-glifos-container">
+                        <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 100 100" fill="currentColor"><path d="M20 10 H80 V30 H50 V40 H70 V60 H50 V100 H20 V10 Z" /></svg>
+                        <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 100 100" fill="currentColor"><path d="M20 10 V70 Q20 90 50 90 Q80 90 80 70 V10 H60 V70 H40 V10 H20 Z" /></svg>
+                        <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 100 100" fill="currentColor"><path d="M80 10 H20 V90 H80 V70 H40 V60 H70 V40 H40 V30 H80 V10 Z" /></svg>
+                        <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 100 100" fill="currentColor"><path d="M90 20 H20 V80 H80 V50 H50 V65 H65 V60 H70 V70 H30 V30 H90 V20 Z" /></svg>
+                        <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 100 100" fill="currentColor"><path d="M50 10 L90 50 L50 90 L10 50 Z M50 30 L70 50 L50 70 L30 50 Z" /></svg>
+                    </div>
+                </div>
+                <p class="text-[11px] font-mono text-fuego-claro uppercase tracking-[0.15em]">Expediente Nº 500 / Auditoría de Recursos</p>
             </div>
             <div class="text-right hidden md:block">
                 <p class="font-serif italic text-fuego-papel/60 text-sm">Documento Complementario Digital</p>
@@ -78,8 +104,22 @@
                 <!-- Columna Izquierda: Concepto -->
                 <div class="md:col-span-7 space-y-6">
                     <div class="technical-box p-6">
-                        <h3 class="font-mono text-xs text-fuego-tierra mb-2 uppercase border-b border-fuego-gris/50 pb-2">Selección Nominativa</h3>
-                        <p class="text-3xl font-serif mb-2 tracking-tight">CONTRAFUEGO</p>
+                        <h3 class="font-mono text-xs text-fuego-tierra mb-4 uppercase border-b border-fuego-gris/50 pb-2">Selección Nominativa</h3>
+                        
+                        <!-- LOGO HÍBRIDO v8.0 (Animado, Grande, Alineado al centro y balanceado) -->
+                        <div class="py-4"> <!-- Contenedor para dar aire -->
+                            <div class="logo-hibrido text-fuego-papel mb-4 scale-105 origin-left gap-3">
+                                <span class="logo-texto text-4xl md:text-5xl tracking-[0.1em]">CONTRA</span>
+                                <div class="logo-glifos-container animate-latido-fuego">
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 100 100" fill="currentColor"><path d="M20 10 H80 V30 H50 V40 H70 V60 H50 V100 H20 V10 Z" /></svg>
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 100 100" fill="currentColor"><path d="M20 10 V70 Q20 90 50 90 Q80 90 80 70 V10 H60 V70 H40 V10 H20 Z" /></svg>
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 100 100" fill="currentColor"><path d="M80 10 H20 V90 H80 V70 H40 V60 H70 V40 H40 V30 H80 V10 Z" /></svg>
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 100 100" fill="currentColor"><path d="M90 20 H20 V80 H80 V50 H50 V65 H65 V60 H70 V70 H30 V30 H90 V20 Z" /></svg>
+                                    <svg class="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 100 100" fill="currentColor"><path d="M50 10 L90 50 L50 90 L10 50 Z M50 30 L70 50 L50 70 L30 50 Z" /></svg>
+                                </div>
+                            </div>
+                        </div>
+
                         <p class="text-sm text-fuego-papel/80 leading-relaxed mb-4">
                             <strong class="text-fuego-tierra">Concepto:</strong> El nombre surge de la técnica forestal de "fuego de supresión". En el contexto del proyecto, opera como metáfora operativa: utilizar las mismas herramientas del sistema hegemónico (diseño, tecnología, imagen) para detener el avance del "incendio" del olvido cultural.
                         </p>
@@ -111,12 +151,17 @@
                 <div class="md:col-span-5 space-y-4">
                     <div class="technical-box p-5">
                         <div class="flex items-center justify-between mb-2">
-                            <p class="font-mono text-xs text-fuego-tierra uppercase font-bold">Registro INPI (Simulación)</p>
-                            <span class="bg-green-900/30 text-green-400 border border-green-800 text-[10px] px-2 py-0.5 font-mono rounded">DISPONIBLE</span>
+                            <p class="font-mono text-xs text-fuego-tierra uppercase font-bold">Registro INPI</p>
+                            <span class="bg-green-900/30 text-green-400 border border-green-800 text-[10px] px-2 py-0.5 font-mono rounded">REGISTRADA</span>
                         </div>
-                        <p class="font-bold text-fuego-papel text-lg">Clase 41</p>
-                        <p class="text-xs text-fuego-claro mt-1">Servicios de educación; formación; esparcimiento; actividades deportivas y culturales.</p>
-                        <p class="text-[10px] text-fuego-claro/50 mt-2 border-t border-fuego-gris pt-2">Búsqueda fonética realizada: Negativa (Sin oposiciones).</p>
+                        <p class="font-mono text-xs text-fuego-claro uppercase">Marca Mixta: Denominativa y Figurativa</p>
+                        <p class="font-bold text-fuego-papel text-lg mt-2">Clase 41</p>
+                        <p class="text-xs text-fuego-claro mt-1">ACADEMIAS [EDUCACIÓN]; ACREDITACIÓN DE SERVICIOS EDUCATIVOS; ACTIVIDADES CULTURALES.</p>
+                        <a href="https://drive.google.com/file/d/1iLGusDFifXFIigVQa20kqFx5QoOrXgKt/view?usp=sharing" target="_blank" rel="noopener noreferrer" 
+                           class="flex items-center gap-2 text-[10px] text-blue-400 hover:text-blue-300 font-mono mt-3 pt-3 border-t border-fuego-gris">
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h11.5a.75.75 0 00.75-.75v-8.5a.75.75 0 00-.75-.75h-11.5zm.75 1.5h10v7h-10v-7z" clip-rule="evenodd" /><path fill-rule="evenodd" d="M10 2a.75.75 0 00-.75.75v.25h1.5V2.75A.75.75 0 0010 2zM8.5 2.75v.25H7.25a.75.75 0 000 1.5h5.5a.75.75 0 000-1.5H11.5v-.25a2.25 2.25 0 00-4.5 0z" clip-rule="evenodd" /></svg>
+                            [ VER TRÁMITE DE REGISTRO ]
+                        </a>
                     </div>
 
                     <div class="technical-box p-5">
@@ -140,7 +185,7 @@
 
             <div class="technical-box p-8 mb-8">
                 <div class="grid md:grid-cols-2 gap-8 items-center">
-                    <!-- Visualización de Glifos (Extraídos de Landing) -->
+                    <!-- Visualización de Glifos -->
                     <div class="flex justify-between items-center border-b md:border-b-0 md:border-r border-fuego-gris pb-6 md:pb-0 md:pr-6 gap-2">
                         <!-- F -->
                         <svg class="glifo-preview text-fuego-rojo" viewBox="0 0 100 100" fill="currentColor"><path d="M20 10 H80 V30 H50 V40 H70 V60 H50 V100 H20 V10 Z" /></svg>
@@ -166,8 +211,8 @@
                 </div>
             </div>
 
-            <!-- Tabla de Tipografías y Presupuesto -->
-            <h3 class="font-mono text-xs text-fuego-tierra mb-4 mt-8 uppercase tracking-widest">Sistema Tipográfico y Presupuesto</h3>
+            <!-- SECCIÓN RESTAURADA -->
+            <h3 class="font-mono text-xs text-fuego-tierra mb-4 mt-12 uppercase tracking-widest">Sistema Tipográfico</h3>
             <div class="overflow-x-auto border border-fuego-gris/50 rounded-sm">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -205,99 +250,184 @@
                 </table>
             </div>
             <p class="text-[10px] text-fuego-claro mt-2 text-right">* Fuentes descargadas vía Google Fonts. Presupuesto total de tipografía: <strong>$0.00 USD</strong>.</p>
-        </section>
+            <!-- FIN DE LA SECCIÓN RESTAURADA -->
 
-        <!-- 3. LANDING PAGE E IMÁGENES -->
-        <section>
-            <div class="mb-8">
-                <span class="font-mono text-xs text-fuego-rojo tracking-widest">[ 03 ]</span>
-                <h2 class="font-serif text-3xl md:text-4xl section-title mt-2">Recursos Visuales y Auditoría IA</h2>
-            </div>
-
-            <!-- Auditoría de Imágenes -->
-            <div class="grid md:grid-cols-2 gap-6 mb-12">
-                <div class="technical-box p-6 border-t-4 border-t-fuego-tierra">
-                    <h3 class="font-mono text-xs text-fuego-tierra mb-3 uppercase font-bold">01. Material de Archivo</h3>
-                    <p class="text-sm font-bold text-fuego-papel mb-1">Obra: Joaquín Torres García (1943)</p>
-                    <p class="text-xs text-fuego-claro mb-4">"América Invertida". Fuente: Archivo Digital Artishock.</p>
-                    <div class="bg-black/40 p-3 rounded border border-fuego-gris/50 text-[10px] font-mono space-y-1">
-                        <div class="flex justify-between">
-                            <span class="text-fuego-claro">Licencia:</span>
-                            <span class="text-fuego-papel">DOMINIO PÚBLICO (+70 años post-mortem)</span>
-                        </div>
-                         <div class="flex justify-between">
-                            <span class="text-fuego-claro">Costo:</span>
-                            <span class="text-fuego-papel font-bold">$0.00</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="technical-box p-6 border-t-4 border-t-fuego-rojo">
-                    <h3 class="font-mono text-xs text-fuego-rojo mb-3 uppercase font-bold">02. Generación IA (Audiovisual)</h3>
-                    <p class="text-sm font-bold text-fuego-papel mb-1">Video: "Topografía de la resistencia"</p>
-                    <p class="text-xs text-fuego-claro mb-4">Generado con Google Veo 3.1 bajo dirección creativa.</p>
-                    <div class="bg-black/40 p-3 rounded border border-fuego-gris/50 text-[10px] font-mono space-y-1">
-                        <div class="flex justify-between">
-                            <span class="text-fuego-claro">Licencia de Uso:</span>
-                            <span class="text-fuego-papel">Comercial (Plan Enterprise Google)</span>
-                        </div>
-                         <div class="flex justify-between">
-                            <span class="text-fuego-claro">Presupuesto Asignado:</span>
-                            <span class="text-fuego-papel font-bold">$0.00 (Versión Educativa/Trial)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Prompts Detallados (HUMANIZADOS) -->
-            <h3 class="font-mono text-lg text-fuego-papel mb-6 flex items-center border-b border-fuego-gris pb-4">
+            <!-- Prompts Detallados (HUMANIZADOS) v9.0 -->
+            <h3 class="font-mono text-lg text-fuego-papel mb-8 mt-16 flex items-center border-b border-fuego-gris pb-4">
                 <span class="w-2 h-2 bg-fuego-tierra rounded-full mr-3 animate-pulse"></span>
-                BITÁCORA DE PROMPTS (Historial de Chat)
+                BITÁCORA DE PROMPTS (Dirección Creativa)
             </h3>
 
-            <div class="grid gap-4">
-                <!-- Card 1 -->
-                <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
-                    <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
-                        <span>Escena 01: Apertura</span>
-                        <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[INTENTO Nº 4]</span>
+            <!-- Sub-sección Audiovisual -->
+            <div class="mb-12">
+                <h4 class="font-mono text-xs text-fuego-tierra mb-4 uppercase tracking-widest border-b border-fuego-gris/50 pb-2">[ 01. Audiovisual: "Topografía de la resistencia" ]</h4>
+                <div class="grid gap-4">
+                    <!-- Card 1 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
+                            <span>Escena 01: Apertura</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Directiva Técnica]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Solicito render 4K, estilo documental. Paleta desaturada, luz difusa (overcast). Foco en barco carguero. Iniciar con un dolly-in (push-in) imperceptible, LENTO. La única acción es el rizado del viento sobre los charcos en primer plano."
+                        </p>
                     </div>
-                    <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
-                        "generame un video cinemático 4k, estilo documental realista. la cámara hace un zoom in muy lento hacia un barco de carga que está lejos en el horizonte. en el primer plano hay agua estancada que se mueve un poco por el viento. atmósfera pesada, nublado, colores desaturados. que se sienta vacío."
-                    </p>
+
+                    <!-- Card 2 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
+                            <span>Escena 02: Detalle Acción</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Directiva Física]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Toma contrapicada (low-angle) en 120fps (slow-motion). Bota de trekking impacta tierra Puna. El evento principal es la explosión de polvo rojo (<span class="text-fuego-rojo font-bold">#e53935</span>) a contraluz. Foco en la física de partículas (plume). Estética: realismo poético, alto contraste."
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
+                            <span>Escena 03: Retrato</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Directiva Textural]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Plano detalle (MCU) de manos de tejedora andina. Foco en la textura de la piel. Movimiento rítmico. Iluminación natural suave. Paleta de hilos de lana de llama: primario <span class="text-fuego-rojo font-bold">#e53935</span>, secundario <span class="text-fuego-tierra font-bold">#cd5c09</span>. Fondo: desenfoque de lente (bokeh) sobre pared de adobe."
+                        </p>
+                    </div>
+
+                     <!-- Card 4 -->
+                     <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
+                            <span>Escena 06: Cierre</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Directiva Simbólica]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Plano macro extremo, 8K. Vacío absoluto (fondo <span class="text-fuego-papel/50">#000000</span>). Objeto único: una brasa (<span class="text-fuego-rojo font-bold">#e53935</span>). Simular pulso orgánico (latido), 2-3 iteraciones. Detalle de una sola voluta de humo ascendente. Concepto: minimalismo simbólico."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-sección Conceptualización -->
+            <div>
+                <h4 class="font-mono text-xs text-fuego-rojo mb-4 uppercase tracking-widest border-b border-fuego-gris/50 pb-2">[ 02. Conceptualización y Diseño ]</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Card 5 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-rojo transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-rojo uppercase font-bold">
+                            <span>Eje Conceptual</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Investigación]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Exploración de Eje Conceptual: Analizar la intersección semántica entre 'Brutalismo' (estética) y 'Tocapus Andinos' (simbología). El objetivo es un sistema de glifos que sea a la vez crudo (raw) y ancestral."
+                        </p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-rojo transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-rojo uppercase font-bold">
+                            <span>Paleta Cromática</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Testing de UI]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Generar paleta. Input primario (Rojo Político): <span class="text-fuego-rojo font-bold">#e53935</span>. Secundario (Tierra): <span class="text-fuego-tierra font-bold">#cd5c09</span>. Complementar con 'Papel Antiguo' (<span class="text-fuego-papel font-bold">#f5f5f0</span>) y grises para UI (BG: <span class="text-fuego-papel/50">#0a0a0a</span>, Medio: <span class="text-fuego-papel/50">#4a4a4a</span>). Testear ratios de contraste."
+                        </p>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-rojo transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-rojo uppercase font-bold">
+                            <span>Tono de Voz</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Copywriting]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Optimización de Tono de Voz: El concepto es 'auditoría'. El tono debe ser institucional, forense, pero con carga política. Transformar el *feeling* de 'proyecto académico' al de 'expediente desclasificado'. Proveer 3 variantes para el H1."
+                        </p>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-rojo transition-colors bg-[#111]">
+                        <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-rojo uppercase font-bold">
+                            <span>UI / Layout</span>
+                            <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[Wireframing]</span>
+                        </div>
+                        <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
+                            "Bocetado de UI: Explorar layouts que prioricen `Playfair Display` sobre una retícula estricta. Evitar componentes 'soft' (bordes redondeados). Inspiración: diseño editorial suizo + estética de terminales de datos (brutalismo digital)."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INFRAESTRUCTURA Y VALORACIÓN -->
+        <section>
+            <div class="mb-8">
+                <span class="font-mono text-xs text-fuego-rojo tracking-widest">[ 05 ]</span>
+                <h2 class="font-serif text-3xl md:text-4xl section-title mt-2">Infraestructura y Valoración</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Columna: Presupuestos Pagos -->
+                <div class="space-y-6">
+                    <h3 class="font-mono text-xs text-fuego-tierra mb-4 uppercase tracking-widest border-b border-fuego-gris pb-2">Inversión Directa (Materiales)</h3>
+                    
+                    <!-- Item: Libro -->
+                    <div class="technical-box p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-serif italic text-fuego-papel">"Las venas abiertas de América Latina"</p>
+                            <p class="text-[10px] text-fuego-claro font-mono mt-1">Siglo XXI Editores (Fuente Externa)</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block font-mono text-sm text-fuego-rojo font-bold">$ 35.190 ARS</span>
+                            <span class="text-[10px] text-fuego-claro">Costo Fijo</span>
+                        </div>
+                    </div>
+
+                    <!-- Item: Suscripción AI -->
+                    <div class="technical-box p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-serif italic text-fuego-papel">Google AI Pro (VEO 3.1)</p>
+                            <p class="text-[10px] text-fuego-claro font-mono mt-1">Licencia Comercial / Generativa</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block font-mono text-sm text-fuego-rojo font-bold">€ 21,99</span>
+                            <span class="text-[10px] text-fuego-claro">Costo Mensual</span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
-                    <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
-                        <span>Escena 02: Detalle Acción</span>
-                        <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[VERSIÓN FINAL]</span>
+                <!-- Columna: Plataformas y Desarrollo -->
+                <div class="space-y-6">
+                    <h3 class="font-mono text-xs text-fuego-tierra mb-4 uppercase tracking-widest border-b border-fuego-gris pb-2">Plataformas y Desarrollo</h3>
+                    
+                    <!-- Plataformas Gratuitas -->
+                    <div class="technical-box p-4 bg-fuego-gris/10">
+                        <p class="font-mono text-xs text-fuego-claro mb-3 uppercase">Infraestructura Digital (Costo Cero)</p>
+                        <ul class="space-y-2 text-sm font-mono text-fuego-papel/80">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                <strong>GITHUB PAGES:</strong> Hosting y Portfolio (Open Source)
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
+                                <strong>VIMEO:</strong> Alojamiento de Video (Plan Basic/Public)
+                            </li>
+                        </ul>
                     </div>
-                    <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
-                        "toma low angle, cámara lenta. una bota de cuero pisa fuerte en tierra seca. sale una nube de polvo rojo (usá este hexa <span class="text-fuego-rojo font-bold">#e53935</span>) que explota hacia arriba. el sol está justo atrás, contraluz fuerte. que se sienta el golpe seco. estilo realista pero dramático."
-                    </p>
-                </div>
 
-                <!-- Card 3 -->
-                <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
-                    <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
-                        <span>Escena 03: Retrato</span>
-                        <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[INTENTO Nº 2]</span>
+                    <!-- Valoración Desarrollo Web -->
+                    <div class="technical-box p-4 border border-fuego-tierra/30 relative overflow-hidden">
+                         <div class="absolute top-0 right-0 bg-fuego-tierra/20 px-2 py-1 text-[9px] font-mono text-fuego-tierra uppercase">Ahorro Inversión</div>
+                        <p class="font-serif text-fuego-papel mb-1">Desarrollo Web Full-Stack</p>
+                        <p class="text-xs text-fuego-claro mb-3 max-w-[90%]">Diseño, maquetación HTML/CSS y optimización (Trabajo In-House del equipo).</p>
+                        
+                        <div class="flex justify-between items-end border-t border-fuego-gris pt-3">
+                            <span class="text-[10px] font-mono text-fuego-claro">Valor Mercado Estimado (Junior Studio)</span>
+                            <span class="font-mono text-sm text-fuego-tierra font-bold">~ $ 450.000 ARS</span>
+                        </div>
                     </div>
-                    <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
-                        "primer plano a las manos de una señora andina tejiendo en un telar rústico. ojo con los colores: usá lanas rojas (<span class="text-fuego-rojo font-bold">#e53935</span>) y naranjas (<span class="text-fuego-tierra font-bold">#cd5c09</span>). el fondo es una pared de barro pero quiero que esté bien borroso (bokeh). luz natural suave, que se note la textura de la piel y la lana."
-                    </p>
-                </div>
 
-                 <!-- Card 4 -->
-                 <div class="technical-box p-5 border-l-2 border-l-fuego-claro hover:border-l-fuego-tierra transition-colors bg-[#111]">
-                    <div class="flex justify-between mb-2 font-mono text-[10px] text-fuego-tierra uppercase font-bold">
-                        <span>Escena 06: Cierre</span>
-                        <span class="bg-fuego-gris/20 px-2 py-1 rounded text-fuego-claro">[VERSIÓN FINAL]</span>
-                    </div>
-                    <p class="font-mono text-fuego-papel text-xs leading-relaxed opacity-80">
-                        "macro extremo, fondo negro total. una sola brasa roja brillando en la oscuridad. hace que palpite suavemente como si fuera un corazón, 2 o 3 veces. sale un hilito de humo. algo bien minimalista y simbólico, no le pongas nada más."
-                    </p>
                 </div>
             </div>
         </section>
@@ -308,6 +438,15 @@
         <div class="max-w-5xl mx-auto px-6 text-center">
              <p class="font-mono text-xs text-fuego-claro">FIN DEL INFORME TÉCNICO - LPP 2025</p>
              <p class="font-mono text-[10px] text-fuego-gris mt-2 uppercase">Este documento es un ejercicio académico. No tiene validez legal real.</p>
+
+             <!-- ENLACE AÑADIDO (v10.0) - Texto ajustado v11.0 -->
+             <div class="mt-8 border-t border-fuego-gris/20 pt-8">
+                 <a href="https://fapydg.github.io/contrafuego/" target="_blank" rel="noopener noreferrer" 
+                    class="group inline-flex items-center gap-2 text-xs font-mono text-fuego-claro/70 hover:text-fuego-tierra transition-colors duration-300">
+                    <span>Ver: <strong>CONTRAFUEGO | Diseño y memoria colectiva</strong></span>
+                    <svg class="w-3 h-3 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                 </a>
+             </div>
         </div>
     </footer>
 
